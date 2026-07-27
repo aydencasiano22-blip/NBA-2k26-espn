@@ -3,36 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>BLIP Sports — NBA Hub</title>
+  <title id="page-title">BLIP Sports — NBA Hub</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="container">
-      <div class="logo">BLIP<span>Sports</span></div>
-      <nav class="nav">
-        <a href="#scores" class="active">Scores</a>
-        <a href="#news">News</a>
-        <a href="#highlights">Highlights</a>
-        <a href="#standings">Standings</a>
+    <div class="container header-row">
+      <div class="logo" id="site-logo">BLIP<span>Sports</span></div>
+
+      <nav class="nav" id="sport-tabs">
+        <button data-sport="basketball" class="tab active">Basketball</button>
+        <button data-sport="baseball" class="tab">Baseball</button>
+        <button data-sport="football" class="tab">Football</button>
       </nav>
-      <div class="search">Search</div>
+
+      <div class="header-actions">
+        <button id="edit-btn" class="btn">Edit</button>
+        <div class="search">Search</div>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <section id="hero" class="hero">
-      <h1>NBA 2K26 — Live Scores & Headlines</h1>
-      <p>Fake-but-functional sports site for demos and styling.</p>
+      <h1 id="hero-title">NBA 2K26 — Live Scores & Headlines</h1>
+      <p id="hero-sub">Fake-but-functional sports site for demos and styling.</p>
+      <div id="hero-image" class="hero-image placeholder">Add a header image in Edit</div>
     </section>
 
     <section id="scores" class="panel">
-      <h2>Live Scores</h2>
+      <div class="panel-header">
+        <h2 id="scores-title">Live Scores</h2>
+        <div class="panel-actions">
+          <button id="refresh-btn" class="btn small">Refresh</button>
+        </div>
+      </div>
       <div id="scores-list" class="grid"></div>
     </section>
 
     <section id="news" class="panel">
-      <h2>Top Headlines</h2>
+      <h2 id="news-title">Top Headlines</h2>
       <div id="news-list" class="news-list"></div>
     </section>
 
@@ -42,17 +52,82 @@
     </section>
 
     <section id="standings" class="panel">
-      <h2>Standings (Sample)</h2>
+      <h2 id="standings-title">Standings (Sample)</h2>
       <table id="standings-table">
         <thead><tr><th>Team</th><th>W</th><th>L</th></tr></thead>
         <tbody></tbody>
       </table>
     </section>
+
+    <section id="import-export" class="panel">
+      <h2>Import / Export</h2>
+      <p class="muted">You can import a JSON file to replace headers, headlines, scores, and images. Images are stored as data URLs.</p>
+      <div class="import-row">
+        <input type="file" id="import-file" accept="application/json" />
+        <button id="export-btn" class="btn">Export current data</button>
+      </div>
+    </section>
+
   </main>
 
   <footer class="footer">
     <div class="container">© BLIP Sports — demo site</div>
   </footer>
+
+  <!-- Edit Modal -->
+  <div id="edit-modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h3>Edit Site Content</h3>
+        <button id="close-edit" class="btn small">Close</button>
+      </header>
+
+      <div class="modal-body">
+        <label>Site Title
+          <input id="input-site-title" type="text" />
+        </label>
+        <label>Hero Subtitle
+          <input id="input-hero-sub" type="text" />
+        </label>
+        <label>Hero Image (upload)
+          <input id="input-hero-image" type="file" accept="image/*" />
+        </label>
+
+        <hr />
+        <h4>Sport-specific content</h4>
+        <label>Active Sport
+          <select id="input-sport-select">
+            <option value="basketball">Basketball</option>
+            <option value="baseball">Baseball</option>
+            <option value="football">Football</option>
+          </select>
+        </label>
+
+        <label>Headlines (one per line)
+          <textarea id="input-headlines" rows="4"></textarea>
+        </label>
+
+        <label>Scores (JSON array) — example:
+          <pre class="muted">[{"home":"LAL","homeScore":102,"away":"BKN","awayScore":99,"status":"4Q 08:23"}]</pre>
+          <textarea id="input-scores" rows="5"></textarea>
+        </label>
+
+        <label>Standings (JSON array) — example:
+          <pre class="muted">[{"team":"Los Angeles Lakers","w":5,"l":2}]</pre>
+          <textarea id="input-standings" rows="4"></textarea>
+        </label>
+
+        <label>Team Logos (upload multiple)
+          <input id="input-logos" type="file" accept="image/*" multiple />
+        </label>
+
+        <div class="modal-actions">
+          <button id="save-edit" class="btn primary">Save</button>
+          <button id="reset-defaults" class="btn">Reset to defaults</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
